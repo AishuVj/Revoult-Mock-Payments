@@ -135,7 +135,9 @@ const result = await db.query('SELECT * FROM payouts ORDER BY created_at DESC LI
 res.json(result.rows);
 });
 
-app.listen(3000, () => {
-console.log('🌟 Server running on http://localhost:3000');
-console.log('📋 Test with: POST /create-payouts');
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`🌟 Server running on port ${PORT}`);
+  console.log('📋 Test with: POST /create-payouts');
 });
